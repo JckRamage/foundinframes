@@ -2,6 +2,7 @@ import "server-only"
 
 import Image from "next/image"
 import Link from "next/link"
+import { shouldSkipImageOptimization } from "@/lib/posters"
 
 interface ShortFormEpisodeThumbProps {
   title: string
@@ -29,6 +30,7 @@ export default function ShortFormEpisodeThumb({
           alt={title}
           fill
           sizes="(min-width: 640px) 152px, 132px"
+          unoptimized={shouldSkipImageOptimization(thumbnail)}
           className="object-cover"
           priority={priority}
         />

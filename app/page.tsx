@@ -31,6 +31,7 @@ export default function HomePage() {
               alt="Found in Frames logo"
               fill
               sizes="220px"
+              unoptimized
               className="object-cover"
               priority
             />

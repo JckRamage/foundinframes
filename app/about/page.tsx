@@ -25,6 +25,7 @@ export default function AboutPage() {
             alt="Jack Ramage, founder of Found in Frames"
             fill
             sizes="200px"
+            unoptimized
             className="object-cover object-top"
             priority
           />

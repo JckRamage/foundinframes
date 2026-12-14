@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { getOptimizedPosterUrl } from "@/lib/posters"
+import { getOptimizedPosterUrl, shouldSkipImageOptimization } from "@/lib/posters"
 import { formatRating } from "@/lib/review-format"
 import type { ReviewSummary } from "@/lib/review-types"
 
@@ -25,7 +25,7 @@ export default function ReviewListCard({ review, priority = false, badge }: Revi
             alt={`${review.title} poster`}
             fill
             sizes="96px"
-            quality={70}
+            unoptimized={shouldSkipImageOptimization(getOptimizedPosterUrl(review.posterUrl))}
             priority={priority}
             className="object-cover"
           />

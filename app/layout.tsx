@@ -54,6 +54,7 @@ export default function RootLayout({
                 alt="Found in Frames"
                 width={44}
                 height={44}
+                unoptimized
                 className="rounded-full"
               />
               <span className="font-display text-xl font-bold text-maroon md:text-2xl">Found in Frames</span>
@@ -77,6 +78,7 @@ export default function RootLayout({
                 alt="Found in Frames"
                 width={36}
                 height={36}
+                unoptimized
                 className="rounded-full"
               />
               <p className="text-sm text-ink/70">&copy; {new Date().getFullYear()} Found in Frames</p>

@@ -3,7 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { marked } from "marked"
-import { getOptimizedPosterUrl } from "@/lib/posters"
+import { getOptimizedPosterUrl, shouldSkipImageOptimization } from "@/lib/posters"
 import { formatDate, formatRating, getAllReviewSummaries, getReviewBySlug } from "@/lib/reviews"
 
 interface ReviewPageProps {
@@ -60,6 +60,7 @@ export default async function ReviewPage({ params }: ReviewPageProps) {
                 alt={`${review.title} poster`}
                 fill
                 sizes="(min-width: 768px) 320px, 100vw"
+                unoptimized={shouldSkipImageOptimization(getOptimizedPosterUrl(review.posterUrl))}
                 className="object-cover"
                 priority
               />

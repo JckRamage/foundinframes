@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import type { ShortFormPick } from "@/lib/home-content"
+import { shouldSkipImageOptimization } from "@/lib/posters"
 
 interface ShortFormCardProps {
   pick: ShortFormPick
@@ -17,6 +18,7 @@ export default function ShortFormCard({ pick, priority = false }: ShortFormCardP
             alt={pick.title}
             fill
             sizes="(min-width: 640px) 25vw, 45vw"
+            unoptimized={shouldSkipImageOptimization(pick.thumbnail)}
             className="object-cover"
             priority={priority}
           />

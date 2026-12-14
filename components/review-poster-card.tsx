@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { getOptimizedPosterUrl } from "@/lib/posters"
+import { getOptimizedPosterUrl, shouldSkipImageOptimization } from "@/lib/posters"
 import { formatRating } from "@/lib/review-format"
 import type { ReviewSummary } from "@/lib/review-types"
 
@@ -28,7 +28,7 @@ export default function ReviewPosterCard({ review, priority = false, size = "def
             alt={`${review.title} poster`}
             fill
             sizes={compact ? "152px" : "(min-width: 1024px) 320px, (min-width: 768px) 33vw, 50vw"}
-            quality={compact ? 70 : 75}
+            unoptimized={shouldSkipImageOptimization(getOptimizedPosterUrl(review.posterUrl))}
             priority={priority}
             className={`object-cover ${compact ? "" : "transition duration-300 group-hover:scale-[1.02]"}`}
           />
